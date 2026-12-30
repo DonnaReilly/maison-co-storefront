@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison &amp; Co — Modern Homeware &amp; Objects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announce">Complimentary express shipping on orders over $150 · Use code <strong>WELCOME10</strong> for 10% off</div>
+
+  <header class="header">
+    <div class="wrap head-inner">
+      <a href="#catalog" class="brand">MAISON &amp; CO</a>
+      <nav class="cat-nav" id="cat-nav" aria-label="Product categories">
+        <button class="c-link active" data-cat="All">All Objects</button>
+        <button class="c-link" data-cat="Ceramics">Ceramics</button>
+        <button class="c-link" data-cat="Lighting">Lighting</button>
+        <button class="c-link" data-cat="Textiles">Textiles</button>
+        <button class="c-link" data-cat="Glassware">Glassware</button>
+      </nav>
+      <button class="bag-btn" id="open-bag-btn" aria-label="Open shopping bag">
+        Bag <span class="bag-badge" id="bag-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">WINTER STUDIO COLLECTION</span>
+        <h1>Tactile homeware crafted for quiet daily rituals.</h1>
+        <p>Small-batch stoneware, brushed brass lighting, and heavy-weave linen designed to age gracefully in modern interiors.</p>
+        <a href="#catalog" class="btn btn-dark">Explore Collection</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 360 250" style="width:100%;height:auto;display:block">
+          <rect width="360" height="250" rx="20" fill="#efeae2"/>
+          <ellipse cx="180" cy="210" rx="120" ry="14" fill="#d8cfc3"/>
+          <path d="M122 204 C112 150 128 118 140 95 L168 95 C180 118 196 150 186 204 Z" fill="#b45309"/>
+          <ellipse cx="154" cy="95" rx="14" ry="4" fill="#78350f"/>
+          <rect x="206" y="128" width="66" height="76" rx="14" fill="#18181b"/>
+          <ellipse cx="239" cy="128" rx="33" ry="8" fill="#3f3f46"/>
+          <circle cx="96" cy="176" r="28" fill="#d6c7b2" stroke="#18181b" stroke-width="2"/>
+          <path d="M239 124 L239 62" stroke="#b45309" stroke-width="3"/>
+          <path d="M200 62 Q239 24 278 62 Z" fill="#faf7f2" stroke="#18181b" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <main id="catalog" class="wrap catalog">
+    <div class="cat-toolbar">
+      <h2 id="cat-heading">All Objects</h2>
+      <div class="tool-right">
+        <input type="search" id="prod-search" class="search" placeholder="Search products..." aria-label="Search products" />
+        <select id="prod-sort" aria-label="Sort products">
+          <option value="featured">Featured</option>
+          <option value="asc">Price: Low to High</option>
+          <option value="desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+    <div class="product-grid" id="product-grid"></div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="wrap foot-inner">
+      <span>Maison &amp; Co Storefront Demo · Cart &amp; orders stored locally</span>
+      <a href="https://donnareilly.site" target="_blank" rel="noopener">Designed &amp; built by Donna Reilly · donnareilly.site</a>
+    </div>
+  </footer>
+
+  <!-- PRODUCT MODAL -->
+  <dialog id="prod-modal" class="modal" aria-labelledby="pm-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="pm-title">Product</h2>
+        <button type="button" class="close-x" data-close aria-label="Close">&times;</button>
+      </div>
+      <div id="prod-modal-body"></div>
+    </div>
+  </dialog>
+
+  <!-- CART DRAWER -->
+  <div id="cart-backdrop" class="drawer-backdrop"></div>
+  <aside id="cart-drawer" class="drawer" aria-label="Shopping bag">
+    <div class="drawer-head">
+      <h2>Your Bag</h2>
+      <button type="button" class="close-x" id="close-bag-btn" aria-label="Close bag">&times;</button>
+    </div>
+    <div class="ship-bar" id="ship-bar"></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="drawer-foot">
+      <form id="promo-form" class="promo-row">
+        <input type="text" id="promo-input" placeholder="Promo code (WELCOME10)" aria-label="Promo code" />
+        <button type="submit" class="btn btn-outline btn-sm">Apply</button>
+      </form>
+      <div id="cart-totals" class="totals"></div>
+      <button class="btn btn-dark full" id="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT MODAL -->
+  <dialog id="checkout-modal" class="modal" aria-labelledby="ck-title">
+    <form method="dialog" id="checkout-form" class="modal-card">
+      <div class="modal-head">
+        <h2 id="ck-title">Express Demo Checkout</h2>
+        <button type="button" class="close-x" data-close aria-label="Close">&times;</button>
+      </div>
+      <div id="checkout-body" class="ck-body">
+        <label>Full Name<input type="text" id="ck-name" required placeholder="Eleanor Vance" /></label>
+        <label>Email<input type="email" id="ck-email" required placeholder="eleanor@example.com" /></label>
+        <label>Shipping Address<input type="text" id="ck-addr" required placeholder="42 Mercer St, Portland, OR 97205" /></label>
+        <p class="muted" style="margin:0">Demo mode — no payment details required.</p>
+        <button type="submit" class="btn btn-dark full">Place Demo Order</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
